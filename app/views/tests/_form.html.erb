@@ -33,6 +33,7 @@
                 class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6",
                 placeholder: "Enter room ID" %>
         </div>
+        <p class="mt-2 text-sm text-gray-500">Enter the ID of the room being tested</p>
       </div>
 
       <div class="sm:col-span-3">
@@ -55,13 +56,32 @@
         </div>
       </div>
 
+      <div class="sm:col-span-3">
+        <%= form.label :tested_at, class: "block text-sm font-medium leading-6 text-gray-900" %>
+        <div class="mt-2">
+          <%= form.datetime_field :tested_at, 
+                class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6" %>
+        </div>
+      </div>
+
       <div class="sm:col-span-6">
-        <%= form.label :metadata, class: "block text-sm font-medium leading-6 text-gray-900" %>
+        <%= form.label :metadata, "Test Details", class: "block text-sm font-medium leading-6 text-gray-900" %>
         <div class="mt-2">
           <%= form.text_area :metadata, 
+                rows: 4,
+                class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6",
+                placeholder: "Enter test details, observations, measurements, or any additional information about the test results" %>
+        </div>
+        <p class="mt-2 text-sm text-gray-500">Include any relevant details about the test procedure, measurements, or observations</p>
+      </div>
+
+      <div class="sm:col-span-6">
+        <%= form.label :notes, class: "block text-sm font-medium leading-6 text-gray-900" %>
+        <div class="mt-2">
+          <%= form.text_area :notes, 
                 rows: 3,
                 class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6",
-                placeholder: "Enter additional test metadata" %>
+                placeholder: "Enter any additional notes or comments about the test" %>
         </div>
       </div>
     </div>

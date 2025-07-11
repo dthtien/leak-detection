@@ -1,46 +1,23 @@
-<% content_for :title, "Dashboard - Leak Detection System" %>
+<% content_for :title, "Dashboard" %>
 
 <div class="min-h-full">
   <div class="py-10">
     <header>
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h1 class="text-3xl font-bold leading-tight tracking-tight text-gray-900">Dashboard</h1>
-        <p class="mt-2 text-sm text-gray-600">Welcome to the Leak Detection System. Monitor your jobs, tests, and equipment usage.</p>
+        <p class="mt-2 text-sm text-gray-600">Leak Detection System Overview</p>
       </div>
     </header>
     <main>
       <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
         <div class="px-4 py-8 sm:px-0">
-          <!-- Stats Overview -->
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
-            <!-- Jobs Card -->
+          <!-- Statistics Cards -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <div class="bg-white overflow-hidden shadow rounded-lg">
               <div class="p-5">
                 <div class="flex items-center">
                   <div class="flex-shrink-0">
-                    <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2V6"></path>
-                    </svg>
-                  </div>
-                  <div class="ml-5 w-0 flex-1">
-                    <dl>
-                      <dt class="text-sm font-medium text-gray-500 truncate">Total Jobs</dt>
-                      <dd class="text-lg font-medium text-gray-900"><%= Job.count %></dd>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-              <div class="bg-gray-50 px-5 py-3">
-                <%= link_to "View all jobs", jobs_path, class: "text-sm font-medium text-blue-700 hover:text-blue-900" %>
-              </div>
-            </div>
-
-            <!-- Clients Card -->
-            <div class="bg-white overflow-hidden shadow rounded-lg">
-              <div class="p-5">
-                <div class="flex items-center">
-                  <div class="flex-shrink-0">
-                    <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                     </svg>
                   </div>
@@ -52,174 +29,260 @@
                   </div>
                 </div>
               </div>
-              <div class="bg-gray-50 px-5 py-3">
-                <%= link_to "View all clients", clients_path, class: "text-sm font-medium text-green-700 hover:text-green-900" %>
-              </div>
             </div>
 
-            <!-- Tests Card -->
             <div class="bg-white overflow-hidden shadow rounded-lg">
               <div class="p-5">
                 <div class="flex items-center">
                   <div class="flex-shrink-0">
-                    <svg class="h-6 w-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    <svg class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
                     </svg>
                   </div>
                   <div class="ml-5 w-0 flex-1">
                     <dl>
-                      <dt class="text-sm font-medium text-gray-500 truncate">Total Tests</dt>
+                      <dt class="text-sm font-medium text-gray-500 truncate">Active Jobs</dt>
+                      <dd class="text-lg font-medium text-gray-900"><%= Job.count %></dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+              <div class="p-5">
+                <div class="flex items-center">
+                  <div class="flex-shrink-0">
+                    <svg class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                  </div>
+                  <div class="ml-5 w-0 flex-1">
+                    <dl>
+                      <dt class="text-sm font-medium text-gray-500 truncate">Tests Completed</dt>
                       <dd class="text-lg font-medium text-gray-900"><%= Test.count %></dd>
                     </dl>
                   </div>
                 </div>
               </div>
-              <div class="bg-gray-50 px-5 py-3">
-                <%= link_to "View all tests", tests_path, class: "text-sm font-medium text-yellow-700 hover:text-yellow-900" %>
-              </div>
             </div>
 
-            <!-- Photos Card -->
             <div class="bg-white overflow-hidden shadow rounded-lg">
               <div class="p-5">
                 <div class="flex items-center">
                   <div class="flex-shrink-0">
-                    <svg class="h-6 w-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    <svg class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-10 0a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2"></path>
                     </svg>
                   </div>
                   <div class="ml-5 w-0 flex-1">
                     <dl>
-                      <dt class="text-sm font-medium text-gray-500 truncate">Total Photos</dt>
-                      <dd class="text-lg font-medium text-gray-900"><%= Photo.count %></dd>
+                      <dt class="text-sm font-medium text-gray-500 truncate">Equipment Logs</dt>
+                      <dd class="text-lg font-medium text-gray-900"><%= EquipmentLog.count %></dd>
                     </dl>
                   </div>
                 </div>
-              </div>
-              <div class="bg-gray-50 px-5 py-3">
-                <%= link_to "View all photos", photos_path, class: "text-sm font-medium text-purple-700 hover:text-purple-900" %>
               </div>
             </div>
           </div>
 
           <!-- Quick Actions -->
-          <div class="bg-white shadow rounded-lg mb-8">
-            <div class="px-4 py-5 sm:p-6">
-              <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Quick Actions</h3>
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <%= link_to new_job_path, class: "relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-blue-500 rounded-lg border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-200" do %>
-                <div>
-                  <span class="rounded-lg inline-flex p-3 bg-blue-50 text-blue-700 ring-4 ring-white">
-                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                    </svg>
-                  </span>
-                </div>
-                <div class="mt-4">
-                  <h3 class="text-lg font-medium">
-                    <span class="absolute inset-0" aria-hidden="true"></span>
-                    New Job
-                  </h3>
-                  <p class="mt-2 text-sm text-gray-500">Create a new leak detection job</p>
-                </div>
-                <% end %>
+          <div class="mt-8">
+            <h2 class="text-lg font-medium text-gray-900 mb-4">Quick Actions</h2>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <%= link_to new_client_path, class: "relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-blue-500 rounded-lg shadow hover:shadow-md transition-shadow" do %>
+              <div>
+                <span class="rounded-lg inline-flex p-3 bg-blue-50 text-blue-700 ring-4 ring-white">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-4">
+                <h3 class="text-lg font-medium">
+                  <span class="absolute inset-0" aria-hidden="true"></span>
+                  New Client
+                </h3>
+                <p class="mt-2 text-sm text-gray-500">Add a new client to the system</p>
+              </div>
+              <% end %>
 
-                <%= link_to new_client_path, class: "relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-green-500 rounded-lg border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-200" do %>
-                <div>
-                  <span class="rounded-lg inline-flex p-3 bg-green-50 text-green-700 ring-4 ring-white">
-                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
-                    </svg>
-                  </span>
-                </div>
-                <div class="mt-4">
-                  <h3 class="text-lg font-medium">
-                    <span class="absolute inset-0" aria-hidden="true"></span>
-                    New Client
-                  </h3>
-                  <p class="mt-2 text-sm text-gray-500">Add a new client to the system</p>
-                </div>
-                <% end %>
+              <%= link_to new_job_path, class: "relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-blue-500 rounded-lg shadow hover:shadow-md transition-shadow" do %>
+              <div>
+                <span class="rounded-lg inline-flex p-3 bg-green-50 text-green-700 ring-4 ring-white">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-4">
+                <h3 class="text-lg font-medium">
+                  <span class="absolute inset-0" aria-hidden="true"></span>
+                  New Job
+                </h3>
+                <p class="mt-2 text-sm text-gray-500">Create a new leak detection job</p>
+              </div>
+              <% end %>
 
-                <%= link_to new_test_path, class: "relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-yellow-500 rounded-lg border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-200" do %>
-                <div>
-                  <span class="rounded-lg inline-flex p-3 bg-yellow-50 text-yellow-700 ring-4 ring-white">
-                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-                    </svg>
-                  </span>
-                </div>
-                <div class="mt-4">
-                  <h3 class="text-lg font-medium">
-                    <span class="absolute inset-0" aria-hidden="true"></span>
-                    New Test
-                  </h3>
-                  <p class="mt-2 text-sm text-gray-500">Record a new leak detection test</p>
-                </div>
-                <% end %>
+              <%= link_to new_equipment_log_path, class: "relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-blue-500 rounded-lg shadow hover:shadow-md transition-shadow" do %>
+              <div>
+                <span class="rounded-lg inline-flex p-3 bg-purple-50 text-purple-700 ring-4 ring-white">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-4">
+                <h3 class="text-lg font-medium">
+                  <span class="absolute inset-0" aria-hidden="true"></span>
+                  Log Equipment
+                </h3>
+                <p class="mt-2 text-sm text-gray-500">Record equipment usage and sensor data</p>
+              </div>
+              <% end %>
 
-                <%= link_to new_photo_path, class: "relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-purple-500 rounded-lg border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-200" do %>
-                <div>
-                  <span class="rounded-lg inline-flex p-3 bg-purple-50 text-purple-700 ring-4 ring-white">
-                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                  </span>
+              <%= link_to new_test_path, class: "relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-blue-500 rounded-lg shadow hover:shadow-md transition-shadow" do %>
+              <div>
+                <span class="rounded-lg inline-flex p-3 bg-yellow-50 text-yellow-700 ring-4 ring-white">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-4">
+                <h3 class="text-lg font-medium">
+                  <span class="absolute inset-0" aria-hidden="true"></span>
+                  New Test
+                </h3>
+                <p class="mt-2 text-sm text-gray-500">Create a new leak detection test</p>
+              </div>
+              <% end %>
+            </div>
+          </div>
+
+          <!-- Sensor Data Trends -->
+          <div class="mt-8">
+            <div class="bg-white shadow rounded-lg">
+              <div class="px-4 py-5 sm:p-6">
+                <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Sensor Data Trends</h3>
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  <!-- Recent Equipment Usage -->
+                  <div class="bg-gray-50 rounded-lg p-4">
+                    <h4 class="text-sm font-medium text-gray-700 mb-3">Recent Equipment Usage</h4>
+                    <% recent_logs = EquipmentLog.order(used_at: :desc).limit(5) %>
+                    <% if recent_logs.any? %>
+                    <div class="space-y-2">
+                      <% recent_logs.each do |log| %>
+                      <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-600"><%= EquipmentLog::EQUIPMENT_TYPES[log.equipment_type] || log.equipment_type %></span>
+                        <span class="text-gray-900 font-medium"><%= log.used_at&.strftime("%m/%d") %></span>
+                      </div>
+                      <% end %>
+                    </div>
+                    <% else %>
+                    <p class="text-sm text-gray-500">No equipment logs yet</p>
+                    <% end %>
+                  </div>
+
+                  <!-- Sensor Types Used -->
+                  <div class="bg-gray-50 rounded-lg p-4">
+                    <h4 class="text-sm font-medium text-gray-700 mb-3">Sensor Types Used</h4>
+                    <% sensor_counts = EquipmentLog.group(:equipment_type).count %>
+                    <% if sensor_counts.any? %>
+                    <div class="space-y-2">
+                      <% sensor_counts.each do |type, count| %>
+                      <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-600"><%= EquipmentLog::EQUIPMENT_TYPES[type] || type %></span>
+                        <span class="text-gray-900 font-medium"><%= count %></span>
+                      </div>
+                      <% end %>
+                    </div>
+                    <% else %>
+                    <p class="text-sm text-gray-500">No sensor data recorded</p>
+                    <% end %>
+                  </div>
+
+                  <!-- Data Quality Metrics -->
+                  <div class="bg-gray-50 rounded-lg p-4">
+                    <h4 class="text-sm font-medium text-gray-700 mb-3">Data Quality</h4>
+                    <% logs_with_readings = EquipmentLog.where.not(readings: [nil, {}]).count %>
+                    <% total_logs = EquipmentLog.count %>
+                    <% quality_percentage = total_logs > 0 ? (logs_with_readings.to_f / total_logs * 100).round(1) : 0 %>
+
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-600">Logs with Readings</span>
+                        <span class="text-gray-900 font-medium"><%= logs_with_readings %>/<%= total_logs %></span>
+                      </div>
+                      <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-600">Data Quality</span>
+                        <span class="text-gray-900 font-medium"><%= quality_percentage %>%</span>
+                      </div>
+                      <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-blue-600 h-2 rounded-full" style="width: <%= quality_percentage %>%"></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="mt-4">
-                  <h3 class="text-lg font-medium">
-                    <span class="absolute inset-0" aria-hidden="true"></span>
-                    Upload Photo
-                  </h3>
-                  <p class="mt-2 text-sm text-gray-500">Upload photos from inspections</p>
-                </div>
-                <% end %>
               </div>
             </div>
           </div>
 
           <!-- Recent Activity -->
-          <div class="bg-white shadow rounded-lg">
-            <div class="px-4 py-5 sm:p-6">
-              <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Recent Activity</h3>
-              <div class="flow-root">
-                <ul class="-mb-8">
-                  <% recent_jobs = Job.order(created_at: :desc).limit(5) %>
-                  <% if recent_jobs.any? %>
-                  <% recent_jobs.each_with_index do |job, index| %>
-                  <li>
-                    <div class="relative pb-8">
-                      <% unless index == recent_jobs.length - 1 %>
-                      <span class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-gray-200" aria-hidden="true"></span>
+          <div class="mt-8">
+            <h2 class="text-lg font-medium text-gray-900 mb-4">Recent Activity</h2>
+            <div class="bg-white shadow overflow-hidden sm:rounded-md">
+              <ul class="divide-y divide-gray-200">
+                <% recent_activities = [] %>
+                <% recent_activities += EquipmentLog.order(used_at: :desc).limit(3).map { |log| { type: 'equipment', object: log, time: log.used_at } } %>
+                <% recent_activities += Test.order(tested_at: :desc).limit(3).map { |test| { type: 'test', object: test, time: test.tested_at } } %>
+                <% recent_activities += Job.order(created_at: :desc).limit(3).map { |job| { type: 'job', object: job, time: job.created_at } } %>
+                <% recent_activities = recent_activities.sort_by { |activity| activity[:time] }.reverse.first(5) %>
+
+                <% if recent_activities.any? %>
+                <% recent_activities.each do |activity| %>
+                <li class="px-6 py-4">
+                  <div class="flex items-center space-x-3">
+                    <div class="flex-shrink-0">
+                      <% case activity[:type] %>
+                      <% when 'equipment' %>
+                      <svg class="h-5 w-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                      </svg>
+                      <% when 'test' %>
+                      <svg class="h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                      </svg>
+                      <% when 'job' %>
+                      <svg class="h-5 w-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                      </svg>
                       <% end %>
-                      <div class="relative flex space-x-3">
-                        <div>
-                          <span class="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center ring-8 ring-white">
-                            <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2V6"></path>
-                            </svg>
-                          </span>
-                        </div>
-                        <div class="min-w-0 flex-1 pt-1.5 flex justify-between space-x-4">
-                          <div>
-                            <p class="text-sm text-gray-500">New job created: <span class="font-medium text-gray-900"><%= job.address %></span></p>
-                          </div>
-                          <div class="text-right text-sm whitespace-nowrap text-gray-500">
-                            <time datetime="<%= job.created_at.iso8601 %>"><%= time_ago_in_words(job.created_at) %> ago</time>
-                          </div>
-                        </div>
-                      </div>
                     </div>
-                  </li>
-                  <% end %>
-                  <% else %>
-                  <li class="text-center py-8">
-                    <p class="text-gray-500">No recent activity</p>
-                  </li>
-                  <% end %>
-                </ul>
-              </div>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-sm font-medium text-gray-900 truncate">
+                        <% case activity[:type] %>
+                        <% when 'equipment' %>
+                        <%= EquipmentLog::EQUIPMENT_TYPES[activity[:object].equipment_type] || activity[:object].equipment_type %> used
+                        <% when 'test' %>
+                        Test completed for <%= activity[:object].room&.name || "Room #{activity[:object].room_id}" %>
+                        <% when 'job' %>
+                        Job created for <%= activity[:object].client&.name || "Client #{activity[:object].client_id}" %>
+                        <% end %>
+                      </p>
+                      <p class="text-sm text-gray-500">
+                        <%= time_ago_in_words(activity[:time]) %> ago
+                      </p>
+                    </div>
+                  </div>
+                </li>
+                <% end %>
+                <% else %>
+                <li class="px-6 py-4 text-center text-gray-500">
+                  No recent activity
+                </li>
+                <% end %>
+              </ul>
             </div>
           </div>
         </div>

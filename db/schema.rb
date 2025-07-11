@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_11_044632) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_11_075557) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -67,6 +67,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_11_044632) do
     t.datetime "used_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "readings"
     t.index ["job_id"], name: "index_equipment_logs_on_job_id"
   end
 
@@ -77,6 +78,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_11_044632) do
     t.string "status"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "priority"
+    t.text "description"
     t.index ["client_id"], name: "index_jobs_on_client_id"
     t.index ["user_id"], name: "index_jobs_on_user_id"
   end
@@ -107,6 +110,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_11_044632) do
     t.jsonb "metadata"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "tested_at"
+    t.text "notes"
     t.index ["room_id"], name: "index_tests_on_room_id"
   end
 

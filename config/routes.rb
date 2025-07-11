@@ -1,6 +1,10 @@
 Rails.application.routes.draw do
   resources :audit_logs
-  resources :equipment_logs
+  resources :equipment_logs do
+    member do
+      get :sensor_data
+    end
+  end
   resources :photos
   resources :tests
   resources :rooms

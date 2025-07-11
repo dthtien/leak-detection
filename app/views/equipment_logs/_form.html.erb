@@ -33,25 +33,17 @@
                 class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6",
                 placeholder: "Enter job ID" %>
         </div>
+        <p class="mt-2 text-sm text-gray-500">Enter the ID of the job this equipment was used for</p>
       </div>
 
       <div class="sm:col-span-3">
         <%= form.label :equipment_type, class: "block text-sm font-medium leading-6 text-gray-900" %>
         <div class="mt-2">
           <%= form.select :equipment_type, 
-                options_for_select([['Pressure Gauge', 'pressure_gauge'], ['Leak Detector', 'leak_detector'], ['Camera', 'camera'], ['Other', 'other']], equipment_log.equipment_type),
+                options_for_select(EquipmentLog::EQUIPMENT_TYPES.map { |k, v| [v, k] }, equipment_log.equipment_type),
                 { prompt: 'Select equipment type' },
-                class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6" %>
-        </div>
-      </div>
-
-      <div class="sm:col-span-6">
-        <%= form.label :reason, class: "block text-sm font-medium leading-6 text-gray-900" %>
-        <div class="mt-2">
-          <%= form.text_area :reason, 
-                rows: 3,
-                class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6",
-                placeholder: "Enter reason for equipment use" %>
+                class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6",
+                id: "equipment_type_select" %>
         </div>
       </div>
 
@@ -62,6 +54,148 @@
                 class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6" %>
         </div>
       </div>
+
+      <div class="sm:col-span-3">
+        <%= form.label :duration_minutes, class: "block text-sm font-medium leading-6 text-gray-900" %>
+        <div class="mt-2">
+          <%= form.number_field :duration_minutes, 
+                class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6",
+                placeholder: "Enter duration in minutes" %>
+        </div>
+      </div>
+
+      <!-- Sensor Readings Section -->
+      <div class="sm:col-span-6">
+        <div class="border-t border-gray-200 pt-6">
+          <h3 class="text-lg font-medium leading-6 text-gray-900 mb-4">Sensor Readings</h3>
+
+          <!-- Moisture Meter Readings -->
+          <div id="moisture_readings" class="sensor-section hidden mb-6">
+            <h4 class="text-sm font-medium text-gray-700 mb-3">Moisture Meter Data</h4>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Moisture Level (%)</label>
+                <input type="number" step="0.1" name="equipment_log[readings][moisture][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="25.5">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Temperature (°C)</label>
+                <input type="number" step="0.1" name="equipment_log[readings][temperature][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="18.2">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Relative Humidity (%)</label>
+                <input type="number" step="0.1" name="equipment_log[readings][humidity][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="65.0">
+              </div>
+            </div>
+          </div>
+
+          <!-- Thermal Camera Readings -->
+          <div id="thermal_readings" class="sensor-section hidden mb-6">
+            <h4 class="text-sm font-medium text-gray-700 mb-3">Thermal Camera Data</h4>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Max Temperature (°C)</label>
+                <input type="number" step="0.1" name="equipment_log[readings][max_temp][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="45.2">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Min Temperature (°C)</label>
+                <input type="number" step="0.1" name="equipment_log[readings][min_temp][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="12.8">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Temperature Difference (°C)</label>
+                <input type="number" step="0.1" name="equipment_log[readings][temp_diff][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="32.4">
+              </div>
+            </div>
+          </div>
+
+          <!-- UV Fluorescence Readings -->
+          <div id="uv_readings" class="sensor-section hidden mb-6">
+            <h4 class="text-sm font-medium text-gray-700 mb-3">UV Fluorescence Data</h4>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">UV Intensity (lux)</label>
+                <input type="number" step="0.01" name="equipment_log[readings][uv_intensity][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="0.85">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Fluorescence Level</label>
+                <select name="equipment_log[readings][fluorescence][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                  <option value="">Select level</option>
+                  <option value="none">None</option>
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                  <option value="very_high">Very High</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Detection Range (m)</label>
+                <input type="number" step="0.1" name="equipment_log[readings][detection_range][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="2.5">
+              </div>
+            </div>
+          </div>
+
+          <!-- Pressure Gauge Readings -->
+          <div id="pressure_readings" class="sensor-section hidden mb-6">
+            <h4 class="text-sm font-medium text-gray-700 mb-3">Pressure Gauge Data</h4>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Pressure (PSI)</label>
+                <input type="number" step="0.1" name="equipment_log[readings][pressure][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="45.2">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Pressure Drop (PSI)</label>
+                <input type="number" step="0.1" name="equipment_log[readings][pressure_drop][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="2.1">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Test Duration (min)</label>
+                <input type="number" step="1" name="equipment_log[readings][test_duration][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="15">
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Readings -->
+          <div id="custom_readings" class="sensor-section hidden mb-6">
+            <h4 class="text-sm font-medium text-gray-700 mb-3">Custom Sensor Data</h4>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Reading 1</label>
+                <input type="text" name="equipment_log[readings][custom_1][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="Value">
+                <input type="text" name="equipment_log[readings][custom_1][unit]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="Unit">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Reading 2</label>
+                <input type="text" name="equipment_log[readings][custom_2][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="Value">
+                <input type="text" name="equipment_log[readings][custom_2][unit]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="Unit">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Reading 3</label>
+                <input type="text" name="equipment_log[readings][custom_3][value]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="Value">
+                <input type="text" name="equipment_log[readings][custom_3][unit]" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="Unit">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sm:col-span-6">
+        <%= form.label :reason, "Purpose of Use", class: "block text-sm font-medium leading-6 text-gray-900" %>
+        <div class="mt-2">
+          <%= form.text_area :reason, 
+                rows: 3,
+                class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6",
+                placeholder: "Describe why this equipment was used and what it was used for" %>
+        </div>
+        <p class="mt-2 text-sm text-gray-500">Explain the purpose and context of using this equipment</p>
+      </div>
+
+      <div class="sm:col-span-6">
+        <%= form.label :notes, class: "block text-sm font-medium leading-6 text-gray-900" %>
+        <div class="mt-2">
+          <%= form.text_area :notes, 
+                rows: 3,
+                class: "block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6",
+                placeholder: "Enter any additional notes about equipment usage, readings, or observations" %>
+        </div>
+      </div>
     </div>
   </div>
   <div class="flex items-center justify-end gap-x-6 border-t border-gray-900/10 px-4 py-4 sm:px-8">
@@ -70,4 +204,44 @@
     <%= form.submit class: "rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" %>
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const equipmentTypeSelect = document.getElementById('equipment_type_select');
+    const sensorSections = document.querySelectorAll('.sensor-section');
+
+    function showRelevantSensors() {
+      const selectedType = equipmentTypeSelect.value;
+
+      // Hide all sections first
+      sensorSections.forEach(section => section.classList.add('hidden'));
+
+      // Show relevant section based on equipment type
+      switch (selectedType) {
+        case 'moisture_meter':
+          document.getElementById('moisture_readings').classList.remove('hidden');
+          break;
+        case 'thermal_camera':
+          document.getElementById('thermal_readings').classList.remove('hidden');
+          break;
+        case 'uv_fluorescence':
+          document.getElementById('uv_readings').classList.remove('hidden');
+          break;
+        case 'pressure_gauge':
+          document.getElementById('pressure_readings').classList.remove('hidden');
+          break;
+        case 'other':
+          document.getElementById('custom_readings').classList.remove('hidden');
+          break;
+      }
+    }
+
+    equipmentTypeSelect.addEventListener('change', showRelevantSensors);
+
+    // Show relevant sensors on page load if equipment type is already selected
+    if (equipmentTypeSelect.value) {
+      showRelevantSensors();
+    }
+  });
+</script>
 <% end %>

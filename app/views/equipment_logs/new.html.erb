@@ -1,0 +1,11 @@
+<% content_for :title, "New equipment log" %>
+
+<h1>New equipment log</h1>
+
+<%= render "form", equipment_log: @equipment_log %>
+
+<br>
+
+<div>
+  <%= link_to "Back to equipment logs", equipment_logs_path %>
+</div>

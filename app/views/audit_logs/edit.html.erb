@@ -1,0 +1,12 @@
+<% content_for :title, "Editing audit log" %>
+
+<h1>Editing audit log</h1>
+
+<%= render "form", audit_log: @audit_log %>
+
+<br>
+
+<div>
+  <%= link_to "Show this audit log", @audit_log %> |
+  <%= link_to "Back to audit logs", audit_logs_path %>
+</div>

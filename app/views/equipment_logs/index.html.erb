@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Equipment logs" %>
+
+<h1>Equipment logs</h1>
+
+<div id="equipment_logs">
+  <% @equipment_logs.each do |equipment_log| %>
+    <%= render equipment_log %>
+    <p>
+      <%= link_to "Show this equipment log", equipment_log %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New equipment log", new_equipment_log_path %>
